@@ -1,0 +1,494 @@
+:root{
+	--bg:#f6f8fb;
+	--card:#ffffff;
+	--muted:#64748b;
+	--accent:#0b76d1;
+	--accent-2:#0ea5e9;
+	--white:#0b1220;
+	--radius:14px;
+	--container:1100px;
+	--glass: rgba(255,255,255,0.04);
+}
+/* ألوان الوضع الداكن (Dark Mode) */
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text-main: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+
+}
+
+
+  .back-to-top {
+    bottom: 20px;
+    left: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+  
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--secondary) 0%, #0096d6 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 150, 214, 0.4);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 150, 214, 0.6);
+  background: linear-gradient(135deg, #0096d6 0%, var(--secondary) 100%);
+}
+
+.back-to-top.show {
+  display: flex;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #25D366 0%, #20BA5A 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  z-index: 999;
+  text-decoration: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+  background: linear-gradient(135deg, #20BA5A 0%, #25D366 100%);
+}
+
+.whatsapp-btn:active {
+  transform: translateY(-2px) scale(1.05);
+}
+
+html.dark-mode .whatsapp-btn {
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+
+#themeToggle {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    padding: 0.5rem 0.8rem;
+    border-radius: 50%; /* شكل دائري */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#themeToggle:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+/* تحديث العناصر الأساسية لتستخدم المتغيرات الجديدة */
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    transition: background-color 0.3s, color 0.3s; /* انتقال ناعم */
+}
+
+.site-header { background: var(--nav-bg); }
+.card { background: var(--card); }
+h1, h2, h3 { color: var(--text-main); }
+*{box-sizing:border-box}
+
+html,body{height:100%}
+
+body{
+	margin:0;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Cairo', sans-serif;
+	background: var(--bg);
+	color:var(--white);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	scroll-behavior:smooth;
+}
+
+.container{max-width:var(--container);margin:0 auto;padding:1.5rem}
+
+.site-header{
+	position:sticky;
+	top:0;z-index:40;
+	background:rgba(255,255,255,0.9);
+	border-bottom:1px solid rgba(15,23,42,0.04);
+	backdrop-filter:blur(6px);
+}
+.header-inner{display:flex;
+  align-items:center;
+  justify-content:space-between;padding:0.6rem 0}
+.brand{font-weight:800;letter-spacing:0.3px;color:var(--white)}
+.nav{display:flex;align-items:center;gap:0.6rem}
+.nav a{margin-left:1rem;color:var(--muted);text-decoration:none;padding:.5rem .75rem;border-radius:8px;transition:all .15s ease;position:relative}
+.nav a:hover{background:rgba(11,118,209,0.08);color:var(--accent)}
+.nav a:active{transform:scale(0.98)}
+.btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:.45rem .9rem;border-radius:10px;text-decoration:none;font-weight:600;border:0;cursor:pointer}
+.nav-toggle{display:none;background:transparent;border:0;color:var(--white);font-size:1.25rem;padding:.4rem;border-radius:8px;transition:all .2s ease;cursor:pointer}
+.nav-toggle:hover{background:rgba(15,23,42,0.06);transform:scale(1.05)}
+.nav-toggle:active{transform:scale(0.95)}
+
+.hero{padding:3rem 0;text-align:center}
+.hero .container{display:flex;align-items:center;justify-content:center}
+.hero-card{max-width:900px;background:var(--card);padding:1.5rem;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,0.06);}
+.hero h1{font-size:2rem;margin:0 0 .5rem;color:var(--white)}
+.lead{color:var(--muted);margin-bottom:1rem;font-size:1.05rem}
+.cta{background:var(--accent);color:white;padding:.6rem 1rem;border-radius:10px;text-decoration:none;display:inline-block;cursor:pointer;border:0;font-weight:600}
+.cta:hover{opacity:0.95}
+.muted{color:var(--muted);opacity:0.95;margin-left:1rem}
+
+.contact-form{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.contact-form label{font-size:.95rem;color:var(--white);color:var(--white)}
+.contact-form input,.contact-form textarea{padding:.75rem;border-radius:10px;border:1px solid rgba(15,23,42,0.08);background:transparent;color:var(--white);transition:border-color .12s,background .12s}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,0.45)}
+.contact-form input:focus,.contact-form textarea:focus{outline:0;border-color:var(--accent);background:rgba(10,16,25,0.06);box-shadow:0 6px 20px rgba(11,118,209,0.06)}
+.form-actions{display:flex;gap:.5rem;margin-top:.5rem}
+.btn.muted{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted);padding:.45rem .7rem}
+.form-status{margin-top:.75rem;color:var(--accent);min-height:1.3em;font-weight:500}
+
+/* subtle animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.container, .card, .about, .projects, .contact{animation:fadeInUp .45s ease both}
+.grid{animation-delay:0.09s}
+.about{animation-delay:0.12s}
+.contact{animation-delay:0.15s}
+
+/* focus-visible accessibility */
+*:focus{outline:none}
+*:focus-visible{outline:3px solid rgba(6,182,212,0.18);outline-offset:2px}
+
+h2{font-size:1.6rem;margin:0 0 1rem;color:#0b1220}
+h3{font-size:1.05rem;color:#0b1220}
+
+.about{background:linear-gradient(180deg, #ffffff, #fbfdff);border-radius:var(--radius);padding:1.75rem;margin-top:1.75rem;border:1px solid rgba(15,23,42,0.04)}
+
+.projects{margin-top:2rem}
+.projects h2{margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+/* تحسين حاوية الشبكة */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* تصميم البطاقة الجديد */
+.card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* تأثير عند تمرير الماوس */
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(11, 118, 209, 0.15);
+    border-color: var(--accent);
+}
+
+/* تحسين الصورة داخل البطاقة */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+/* طبقة حماية للنص */
+.card h3 {
+    font-size: 1.2rem;
+    padding: 1.5rem 1rem 0.5rem;
+    color: var(--white);
+}
+
+.card p {
+    padding: 0 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* زر العرض داخل البطاقة */
+.card .open {
+    margin: 0 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: white;
+    border: none;
+    padding: 0.7rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card .open:hover {
+    filter: brightness(1.1);
+    letter-spacing: 1px;
+}
+.contact{margin:2rem 0;padding:1.5rem;background:linear-gradient(180deg,#ffffff,#fbfdff);border-radius:10px;border:1px solid rgba(15,23,42,0.04)}
+
+.site-footer{padding:2rem 0;text-align:center;color:var(--muted);margin-top:3rem;border-top:1px solid rgba(15,23,42,0.04)}
+
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,21,33,0.5);backdrop-filter:blur(4px);z-index:50}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:var(--card);padding:1.25rem;border-radius:12px;max-width:820px;width:92%;box-shadow:0 20px 50px rgba(11,21,33,0.08);position:relative;border:1px solid rgba(15,23,42,0.04);animation:fadeInUp .22s ease}
+.modal .close{position:absolute;left:1rem;top:1rem;background:transparent;border:0;color:var(--white);font-size:1.25rem;cursor:pointer}
+.modal-content img{width:100%;height:auto;border-radius:10px;margin:.75rem 0}
+
+/* mobile nav overlay */
+.nav.open{position:fixed;inset:0 0 0 auto;right:0;width:86%;max-width:360px;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));padding:1.5rem;display:flex;flex-direction:column;gap:.3rem;transform:translateX(0);box-shadow:-4px 0 30px rgba(11,21,33,0.1);backdrop-filter:blur(10px);border-left:2px solid rgba(11,118,209,0.15)}
+.nav.open a{margin-left:0;padding:.6rem .75rem;border-left:3px solid transparent;margin-left:-0.75rem;padding-left:1rem;transition:all .15s ease}
+.nav.open a:hover{background:rgba(11,118,209,0.1);color:var(--accent);border-left-color:var(--accent)}
+.nav{transition:transform .28s cubic-bezier(0.4,0,0.2,1);flex-direction:row}
+.nav.open .btn{background:var(--accent);color:white;padding:.5rem 1rem;margin-top:.5rem;border-radius:10px;width:100%;text-align:center}
+
+.container{max-width:var(--container);margin:0 auto;padding:1.5rem}
+@media (max-width:1200px){
+  .container{padding:1.25rem}
+  .hero h1{font-size:1.75rem}
+  .grid{gap:1rem}
+}
+
+@media (max-width:1024px){
+  :root{--container:95%}
+  .hero-card{padding:1.25rem}
+  .projects h2{font-size:1.5rem}
+  .grid{gap:1rem}
+}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:1.6rem}
+  .lead{font-size:1rem}
+  .cta{padding:.55rem .9rem;font-size:0.95rem}
+  .contact-form label{font-size:0.9rem}
+  .card img{height:160px}
+}
+
+@media (max-width:768px){
+  :root{--container:100%}
+  .container{padding:1rem}
+  .header-inner{padding:0.5rem 0;gap:1rem}
+  .brand{font-size:1.05rem}
+  .nav{display:none}
+  .nav-toggle{display:block}
+  .hero{padding:2.5rem 0}
+  .hero-card{padding:1rem}
+  .hero h1{font-size:1.4rem}
+  .lead{font-size:0.95rem}
+  .grid{grid-template-columns:1fr;gap:1rem}
+  .card img{height:200px}
+  .card p{font-size:0.9rem}
+  .cta{padding:.5rem .8rem}
+  .contact-form{gap:.5rem}
+  .contact-form input,.contact-form textarea{padding:.6rem}
+  .modal-content{padding:1rem;width:95%}
+  .modal-content img{margin:0.5rem 0}
+}
+
+@media (max-width:640px){
+  .container{padding:0.75rem}
+  .header-inner{flex-direction:row;padding:0.4rem 0}
+  .brand{font-size:0.95rem}
+  .hero{padding:2rem 0}
+  .hero-card{padding:0.75rem}
+  .hero h1{font-size:1.2rem;margin-bottom:0.3rem}
+  .lead{font-size:0.9rem;margin-bottom:0.75rem}
+  h2{font-size:1.4rem;margin-bottom:0.75rem}
+  h3{font-size:1rem}
+  .projects{margin-top:1.5rem}
+  .card h3{padding:.5rem .65rem 0}
+  .card p{padding:.35rem .65rem;font-size:0.85rem}
+  .card .open{margin:.6rem;padding:.45rem .6rem;font-size:0.9rem}
+  .about{padding:1rem;margin-top:1rem}
+  .cta{padding:.45rem .7rem;font-size:0.9rem}
+  .muted{margin-left:0.5rem;font-size:0.9rem}
+  .contact-form label{font-size:0.85rem}
+  .contact-form input,.contact-form textarea{font-size:0.95rem;padding:.5rem}
+  .form-actions button{font-size:0.85rem;padding:.4rem .6rem}
+  .site-footer{padding:1.5rem 0;font-size:0.9rem}
+}
+
+@media (max-width:480px){
+  .container{padding:0.5rem}
+  .header-inner{gap:0.5rem}
+  .brand{font-size:0.85rem;letter-spacing:0}
+  .hero{padding:1.5rem 0}
+  .hero-card{padding:0.5rem}
+  .hero h1{font-size:1rem;margin-bottom:0.2rem}
+  .lead{font-size:0.85rem}
+  h2{font-size:1.2rem;margin-bottom:0.5rem}
+  h3{font-size:0.9rem}
+  .grid{gap:0.75rem}
+  .card img{height:150px}
+  .card h3{padding:.4rem .5rem 0}
+  .card p{padding:.3rem .5rem;font-size:0.8rem}
+  .card .open{margin:.5rem;padding:.35rem .5rem;font-size:0.8rem}
+  .about{padding:0.75rem;margin-top:0.75rem;font-size:0.9rem}
+  .contact-form {gap:0.4rem}
+  .cta{padding:.35rem .6rem;font-size:0.85rem}
+  .modal-content{padding:0.75rem}
+  .modal-content h3{font-size:1rem}
+  .modal-content img{margin:0.4rem 0}
+  .site-footer{padding:1rem 0;font-size:0.85rem}
+}
+
+@media (max-height:600px){
+  .hero{padding:1.5rem 0}
+  .hero-card{padding:1rem}
+}
+
+
+a{color:var(--accent);transition:color .12s}
+a:hover{color:var(--accent-2)}
+
+/* تحسين زر التبديل */
+.nav-toggle {
+    display: none; /* يختفي في الشاشات الكبيرة */
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--white);
+    z-index: 100;
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: block; /* يظهر فقط في الموبايل */
+    }
+
+    .nav {
+        display: flex; 
+        position: fixed;
+        top: 0;
+        right: -100%; /* مخفي خارج الشاشة جهة اليمين */
+        width: 70%;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        padding-top: 80px;
+        transition: 0.3s ease-in-out;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .nav.open {
+        right: 0; /* يظهر عند إضافة كلاس open */
+    }
+}
+
+/* تحسين شكل المدخلات عند الخطأ أو التركيز */
+.contact-form input:invalid:not(:placeholder-shown) {
+    border-color: #e11d48;
+}
+
+/* إضافة أنيميشن بسيط عند الإرسال */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.98); opacity: 0.8; }
+    100% { transform: scale(1); }
+}
+
+.btn:active {
+    animation: pulse 0.2s ease-in-out;
+}
+
+/* تحسين شكل الـ Status Message */
+.form-status {
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+/* دعم الدارك مود للمودال */
+.modal-content {
+    background: var(--card); /* يستخدم متغير الكارد الذي يتغير تلقائياً */
+    color: var(--text-main); /* يستخدم لون النص الأساسي */
+}
+
+.modal .close {
+    color: var(--text-main);
+}
+
+.card img {
+    background: linear-gradient(90deg, var(--card) 25%, var(--bg) 50%, var(--card) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+/* أضف هذا في styles.css */
+.contact-form .cta:active {
+    background-color: #25D366; /* لون واتساب الأخضر */
+    border-color: #25D366;
+}
+
+.card img {
+    width: 100%;
+    height: 220px; /* يمكنك تعديل الارتفاع حسب رغبتك */
+    /* التعديل الجوهري هنا */
+    object-fit: contain; 
+    background-color: #f1f5f9; /* خلفية خفيفة لملء الفراغات إذا كانت الصورة صغيرة */
+    padding: 10px; /* مسافة بسيطة تجعل الصورة تبدو كأنها داخل إطار */
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+/* الوضع الداكن - تغيير خلفية البوكس ليناسب الثيم */
+[data-theme="dark"] .card img {
+    background-color: #0f172a; 
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* لتوحيد أطوال البطاقات */
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+}
